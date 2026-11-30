@@ -8,7 +8,13 @@
  var cards=Array.prototype.slice.call(list.querySelectorAll(".tl-item"));
  if(!cards.length)return;
  list.classList.add("br-timeline-motion-ready");
- var frame=0,active=null;
+ announcement=document.createElement("p");
+ announcement.className="br-timeline-sr-status";
+ announcement.setAttribute("role","status");
+ announcement.setAttribute("aria-live","polite");
+ announcement.setAttribute("aria-atomic","true");
+ list.parentNode.insertBefore(announcement,list);
+ var frame=0,active=null,announcement=null;
  function clamp(value){return Math.max(0,Math.min(1,value));}
  function update(){
   var rect=list.getBoundingClientRect();
@@ -22,9 +28,10 @@
    if(next<distance){distance=next;best=card;}
   });
   if(best!==active){
-   if(active)active.classList.remove("is-timeline-active");
+   if(active){active.classList.remove("is-timeline-active");active.removeAttribute("aria-current");}
    active=best;
-   if(active)active.classList.add("is-timeline-active");
+   if(active){active.classList.add("is-timeline-active");active.setAttribute("aria-current","step");}
+   if(announcement&&active){var heading=active.querySelector("h3");var year=active.querySelector(".tl-year");announcement.textContent=(year?year.textContent+" — ":"")+(heading?heading.textContent:"Timeline milestone");}
   }
   frame=0;
  }
@@ -37,6 +44,7 @@
  window.addEventListener("orientationchange",schedule,{passive:true});
  if("ResizeObserver" in window){new ResizeObserver(schedule).observe(list);}
  list.addEventListener("load",schedule,true);
+ list.addEventListener("focusin",schedule);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule).catch(function(){});
  schedule();
 })();
