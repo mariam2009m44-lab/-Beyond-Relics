@@ -8,13 +8,13 @@
  var cards=Array.prototype.slice.call(list.querySelectorAll(".tl-item"));
  if(!cards.length)return;
  list.classList.add("br-timeline-motion-ready");
+ var frame=0,active=null,announcement=null;
  announcement=document.createElement("p");
  announcement.className="br-timeline-sr-status";
  announcement.setAttribute("role","status");
  announcement.setAttribute("aria-live","polite");
  announcement.setAttribute("aria-atomic","true");
  list.parentNode.insertBefore(announcement,list);
- var frame=0,active=null,announcement=null;
  function clamp(value){return Math.max(0,Math.min(1,value));}
  function update(){
   var rect=list.getBoundingClientRect();
