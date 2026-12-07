@@ -1,0 +1,69 @@
+/* NASA Data Lab — subtle evidence-trail progression. */
+.evidence-track.br-evidence-motion-ready {
+  position: relative;
+  isolation: isolate;
+}
+.evidence-track.br-evidence-motion-ready::before,
+.evidence-track.br-evidence-motion-ready::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+.evidence-track.br-evidence-motion-ready::before {
+  background: var(--line);
+}
+.evidence-track.br-evidence-motion-ready::after {
+  right: auto;
+  width: 100%;
+  transform: scaleX(var(--br-evidence-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--rust), var(--cosmic-purple), var(--cosmic-gold));
+  box-shadow: 0 0 10px rgba(99, 213, 229, .22);
+}
+[dir="rtl"] .evidence-track.br-evidence-motion-ready::after {
+  transform-origin: right center;
+}
+.evidence-track .evidence-event {
+  z-index: 1;
+  transition: border-color 320ms ease, box-shadow 380ms ease, background-color 320ms ease;
+}
+.evidence-track .evidence-event.is-evidence-active {
+  border-color: rgba(99, 213, 229, .58);
+  background: linear-gradient(145deg, rgba(19, 37, 54, .92), rgba(10, 11, 16, .82));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .2), 0 0 22px rgba(99, 213, 229, .08);
+}
+.evidence-track .evidence-event.is-evidence-active .evidence-event-date {
+  text-shadow: 0 0 14px rgba(99, 213, 229, .32);
+}
+.evidence-track .evidence-event a {
+  text-underline-offset: .25em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.evidence-track .evidence-event a:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .evidence-track.br-evidence-motion-ready::before,
+  .evidence-track.br-evidence-motion-ready::after {
+    top: -5px;
+  }
+  .evidence-track .evidence-event.is-evidence-active {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18), 0 0 16px rgba(99, 213, 229, .07);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evidence-track.br-evidence-motion-ready::after { display: none; }
+  .evidence-track .evidence-event,
+  .evidence-track .evidence-event a {
+    transition: none !important;
+  }
+  .evidence-track .evidence-event.is-evidence-active {
+    box-shadow: none;
+  }
+}
