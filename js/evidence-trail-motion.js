@@ -60,18 +60,20 @@
     frame = window.requestAnimationFrame(update);
   }
 
-  if (!reduce || !reduce.matches) {
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) entry.target.classList.add("is-evidence-seen");
-        });
-      }, { threshold: 0.16, rootMargin: "0px 0px -5% 0px" });
-    }
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    window.addEventListener("orientationchange", schedule, { passive: true });
+  var motionAllowed = !reduce || !reduce.matches;
+  if (motionAllowed && "IntersectionObserver" in window) {
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add("is-evidence-seen");
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -5% 0px" });
   }
+
+  // Keep the current-step state accurate for assistive technology even when
+  // decorative motion is disabled. CSS suppresses the animated progress line.
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("orientationchange", schedule, { passive: true });
   if ("MutationObserver" in window) {
     new MutationObserver(refresh).observe(track, { childList: true });
   }
